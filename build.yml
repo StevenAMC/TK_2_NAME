@@ -1,0 +1,16 @@
+name: Build Windows exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller -r requirements.txt
+      - run: pyinstaller --onefile --noconsole --name TLS_Sniffer tls_sniffer_gui.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TLS_Sniffer
+          path: dist/*.exe
